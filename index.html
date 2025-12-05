@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lash Stylist - Premium Lash Extensions</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Video Background */
+        .hero {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        #heroVideo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: #d81b60;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .cta-section {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .cta-section h2 {
+            color: #d81b60;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .services-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #fff 0%, #fce4ec 100%);
+            padding: 30px;
+            border-radius: 12px;
+            border: 2px solid #f8bbd0;
+        }
+
+        .service-card h4 {
+            color: #d81b60;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .service-card .price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        .service-card .duration {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Lash Stylist</a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="booking.html">Book Now</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <!-- Video Background -->
+        <div class="hero-video-container">
+            <video id="heroVideo" autoplay muted loop playsinline>
+                <source src="videos/hero-background.mp4" type="video/mp4">
+                <!-- Fallback for browsers that don't support video -->
+            </video>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="hero-content">
+            <h1>Welcome to Lash Stylist</h1>
+            <p>Experience the art of perfect lashes. Premium extensions by certified professionals.</p>
+            <a href="booking.html" class="btn">Book Your Appointment</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Why Choose Us -->
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3>Premium Quality</h3>
+                <p>We use only the highest quality lash materials that are safe, comfortable, and long-lasting.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👁️</div>
+                <h3>Certified Experts</h3>
+                <p>Our lash artists are fully certified and trained in the latest lash extension techniques.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💎</div>
+                <h3>Custom Designs</h3>
+                <p>Each lash set is customized to enhance your natural beauty and match your desired look.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌟</div>
+                <h3>Luxury Experience</h3>
+                <p>Enjoy a relaxing atmosphere in our comfortable, clean, and professional studio.</p>
+            </div>
+        </div>
+
+        <!-- Services Preview -->
+        <div class="card">
+            <h2>Our Services</h2>
+            <div class="services-preview">
+                <div class="service-card">
+                    <h4>Classic Lashes</h4>
+                    <div class="price">$80</div>
+                    <div class="duration">2 hours</div>
+                    <p>One extension per natural lash for a natural, elegant look.</p>
+                </div>
+                <div class="service-card">
+                    <h4>Volume Lashes</h4>
+                    <div class="price">$120</div>
+                    <div class="duration">2.5 hours</div>
+                    <p>Multiple lightweight extensions per lash for fuller, dramatic volume.</p>
+                </div>
+                <div class="service-card">
+                    <h4>Hybrid Lashes</h4>
+                    <div class="price">$100</div>
+                    <div class="duration">2.5 hours</div>
+                    <p>Perfect blend of classic and volume for textured, dimensional lashes.</p>
+                </div>
+                <div class="service-card">
+                    <h4>Mega Volume</h4>
+                    <div class="price">$150</div>
+                    <div class="duration">3 hours</div>
+                    <p>Maximum fullness with ultra-fine extensions for glamorous results.</p>
+                </div>
+                <div class="service-card">
+                    <h4>Lash Fill</h4>
+                    <div class="price">$50</div>
+                    <div class="duration">1 hour</div>
+                    <p>Maintain your beautiful lashes with regular 2-3 week touch-ups.</p>
+                </div>
+                <div class="service-card">
+                    <h4>Lash Removal</h4>
+                    <div class="price">$30</div>
+                    <div class="duration">30 minutes</div>
+                    <p>Safe, gentle removal of lash extensions without damage.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="cta-section">
+            <h2>Ready for Beautiful Lashes?</h2>
+            <p>Book your appointment today and experience the difference of professional lash extensions. Your dream lashes are just a click away!</p>
+            <a href="booking.html" class="btn btn-primary">Schedule Now</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Lash Stylist</h3>
+                <p>Your premier destination for luxury lash extensions. We're dedicated to enhancing your natural beauty.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="index.html">Home</a></p>
+                <p><a href="about.html">About Us</a></p>
+                <p><a href="gallery.html">Gallery</a></p>
+                <p><a href="booking.html">Book Now</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>📍 123 Beauty Lane, Suite 200</p>
+                <p>📞 (555) 123-4567</p>
+                <p>✉️ info@lashstylist.com</p>
+                <div class="social-links">
+                    <a href="#">📷</a>
+                    <a href="#">📘</a>
+                    <a href="#">🐦</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Hours</h3>
+                <p>Monday - Friday: 9am - 7pm</p>
+                <p>Saturday: 10am - 6pm</p>
+                <p>Sunday: Closed</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 Lash Stylist. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

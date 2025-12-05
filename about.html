@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Lash Stylist</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .about-hero {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .about-hero h1 {
+            color: #d81b60;
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .about-hero p {
+            color: #666;
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .story-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 60px 0;
+            align-items: center;
+        }
+
+        .story-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #d81b60 0%, #f8bbd0 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+        }
+
+        .story-content h2 {
+            color: #d81b60;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .story-content p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .values-section {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 15px;
+            margin: 40px 0;
+        }
+
+        .values-section h2 {
+            color: #d81b60;
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 30px;
+            background: #fce4ec;
+            border-radius: 12px;
+        }
+
+        .value-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .value-card h3 {
+            color: #d81b60;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .value-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .team-section {
+            margin: 60px 0;
+        }
+
+        .team-section h2 {
+            color: #d81b60;
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .team-photo {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #f8bbd0 0%, #fce4ec 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+        }
+
+        .team-info {
+            padding: 25px;
+        }
+
+        .team-info h3 {
+            color: #d81b60;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .team-info .role {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .team-info p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .certifications {
+            background: linear-gradient(135deg, #fff 0%, #fce4ec 100%);
+            padding: 60px 40px;
+            border-radius: 15px;
+            margin: 40px 0;
+        }
+
+        .certifications h2 {
+            color: #d81b60;
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .cert-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .cert-item {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cert-icon {
+            font-size: 30px;
+        }
+
+        .cert-item p {
+            color: #666;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .story-section {
+                grid-template-columns: 1fr;
+            }
+
+            .story-image {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Lash Stylist</a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="booking.html">Book Now</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- About Hero -->
+        <div class="about-hero">
+            <h1>About Lash Stylist</h1>
+            <p>We are passionate about enhancing natural beauty through the art of lash extensions. Our mission is to provide exceptional service and stunning results that make you feel confident and beautiful every day.</p>
+        </div>
+
+        <!-- Our Story -->
+        <div class="story-section">
+            <div class="story-image">👁️✨</div>
+            <div class="story-content">
+                <h2>Our Story</h2>
+                <p>Founded in 2018, Lash Stylist began with a simple vision: to create a luxury lash experience that combines artistry, precision, and care. What started as a small studio has grown into a premier destination for lash extensions in the area.</p>
+                <p>Our founder, a certified lash artist with over 8 years of experience, recognized the need for a place where clients could receive not just lash extensions, but a personalized beauty experience in a relaxing, professional environment.</p>
+                <p>Today, we continue to stay at the forefront of lash technology and techniques, attending regular training sessions and bringing the latest innovations to our clients. Every lash set we create is a work of art, customized to enhance your unique features.</p>
+            </div>
+        </div>
+
+        <!-- Our Values -->
+        <div class="values-section">
+            <h2>Our Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">💎</div>
+                    <h3>Quality First</h3>
+                    <p>We never compromise on quality. From premium materials to expert application, everything we do is held to the highest standards.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>Client Care</h3>
+                    <p>Your satisfaction and comfort are our top priorities. We listen, we care, and we deliver personalized service every time.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🎨</div>
+                    <h3>Artistry</h3>
+                    <p>Lash extensions are an art form. We combine technical skill with creative vision to create beautiful, natural-looking results.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🌿</div>
+                    <h3>Safety</h3>
+                    <p>We use only safe, hypoallergenic products and maintain strict hygiene protocols to protect your health and natural lashes.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Section -->
+        <div class="team-section">
+            <h2>Meet Our Team</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-photo">👩‍💼</div>
+                    <div class="team-info">
+                        <h3>Sarah Johnson</h3>
+                        <div class="role">Master Lash Artist & Owner</div>
+                        <p>With 8+ years of experience, Sarah specializes in volume and mega volume lashes. Her attention to detail and artistic eye create stunning, customized looks.</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="team-photo">👩‍🎨</div>
+                    <div class="team-info">
+                        <h3>Emily Chen</h3>
+                        <div class="role">Senior Lash Artist</div>
+                        <p>Emily brings 5 years of lash artistry experience. She excels in classic and hybrid lash applications and is known for her gentle technique.</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="team-photo">👩‍⚕️</div>
+                    <div class="team-info">
+                        <h3>Jessica Martinez</h3>
+                        <div class="role">Certified Lash Technician</div>
+                        <p>Jessica joined our team in 2021 and specializes in natural lash lifts and tints. Her warm personality makes every appointment enjoyable.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Certifications -->
+        <div class="certifications">
+            <h2>Our Certifications & Training</h2>
+            <p style="text-align: center; color: #666; max-width: 700px; margin: 0 auto 30px;">We believe in continuous education and staying current with the latest techniques and safety standards.</p>
+            <div class="cert-list">
+                <div class="cert-item">
+                    <div class="cert-icon">🏆</div>
+                    <p>Certified Lash Extension Specialist</p>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-icon">📜</div>
+                    <p>Volume Lash Certification</p>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-icon">✅</div>
+                    <p>Hygiene & Safety Certified</p>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-icon">🎓</div>
+                    <p>Advanced Techniques Training</p>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-icon">🌟</div>
+                    <p>Customer Service Excellence</p>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-icon">💼</div>
+                    <p>Licensed Cosmetology Professional</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-section">
+            <h2>Experience the Difference</h2>
+            <p>Ready to discover why clients trust us with their lashes? Book your appointment today and let us show you what exceptional lash artistry looks like.</p>
+            <a href="booking.html" class="btn btn-primary">Book Now</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Lash Stylist</h3>
+                <p>Your premier destination for luxury lash extensions. We're dedicated to enhancing your natural beauty.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="index.html">Home</a></p>
+                <p><a href="about.html">About Us</a></p>
+                <p><a href="gallery.html">Gallery</a></p>
+                <p><a href="booking.html">Book Now</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>📍 123 Beauty Lane, Suite 200</p>
+                <p>📞 (555) 123-4567</p>
+                <p>✉️ info@lashstylist.com</p>
+                <div class="social-links">
+                    <a href="#">📷</a>
+                    <a href="#">📘</a>
+                    <a href="#">🐦</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Hours</h3>
+                <p>Monday - Friday: 9am - 7pm</p>
+                <p>Saturday: 10am - 6pm</p>
+                <p>Sunday: Closed</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 Lash Stylist. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

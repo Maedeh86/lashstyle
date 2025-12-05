@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Lash Stylist</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .gallery-hero {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .gallery-hero h1 {
+            color: #d81b60;
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .gallery-hero p {
+            color: #666;
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .gallery-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 30px;
+            background: white;
+            border: 2px solid #f8bbd0;
+            border-radius: 25px;
+            color: #d81b60;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover,
+        .tab-btn.active {
+            background: #d81b60;
+            color: white;
+            border-color: #d81b60;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+            aspect-ratio: 4/3;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f8bbd0 0%, #fce4ec 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            color: white;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .gallery-overlay p {
+            font-size: 14px;
+        }
+
+        .studio-section {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 15px;
+            margin: 60px 0;
+        }
+
+        .studio-section h2 {
+            color: #d81b60;
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .studio-section > p {
+            text-align: center;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+
+        .studio-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 30px;
+            background: #fce4ec;
+            border-radius: 12px;
+        }
+
+        .feature-box .icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .feature-box h3 {
+            color: #d81b60;
+            margin-bottom: 10px;
+        }
+
+        .feature-box p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .location-map {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #d81b60 0%, #f8bbd0 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin-top: 40px;
+        }
+
+        /* Lightbox for full-size images */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Lash Stylist</a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="gallery.html" class="active">Gallery</a></li>
+                <li><a href="booking.html">Book Now</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Gallery Hero -->
+        <div class="gallery-hero">
+            <h1>Our Gallery</h1>
+            <p>Browse through our collection of beautiful lash work and see our studio space. Every set of lashes tells a unique story of beauty and artistry.</p>
+        </div>
+
+        <!-- Gallery Tabs -->
+        <div class="gallery-tabs">
+            <button class="tab-btn active" onclick="filterGallery('all')">All</button>
+            <button class="tab-btn" onclick="filterGallery('lashes')">Lash Work</button>
+            <button class="tab-btn" onclick="filterGallery('studio')">Our Studio</button>
+            <button class="tab-btn" onclick="filterGallery('team')">Team</button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid">
+            <!-- Lash Work Examples -->
+            <div class="gallery-item" data-category="lashes">
+                <div class="gallery-image">👁️✨</div>
+                <div class="gallery-overlay">
+                    <h3>Classic Lashes</h3>
+                    <p>Natural and elegant</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="lashes">
+                <div class="gallery-image">💫👁️</div>
+                <div class="gallery-overlay">
+                    <h3>Volume Lashes</h3>
+                    <p>Dramatic and full</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="lashes">
+                <div class="gallery-image">✨💎</div>
+                <div class="gallery-overlay">
+                    <h3>Hybrid Set</h3>
+                    <p>Perfect blend</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="lashes">
+                <div class="gallery-image">🌟👁️</div>
+                <div class="gallery-overlay">
+                    <h3>Mega Volume</h3>
+                    <p>Maximum glamour</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="lashes">
+                <div class="gallery-image">💝✨</div>
+                <div class="gallery-overlay">
+                    <h3>Natural Look</h3>
+                    <p>Subtle enhancement</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="lashes">
+                <div class="gallery-image">🎀👁️</div>
+                <div class="gallery-overlay">
+                    <h3>Wispy Style</h3>
+                    <p>Textured and feathery</p>
+                </div>
+            </div>
+
+            <!-- Studio Photos -->
+            <div class="gallery-item" data-category="studio">
+                <div class="gallery-image">🏢</div>
+                <div class="gallery-overlay">
+                    <h3>Studio Entrance</h3>
+                    <p>Welcome to our space</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="studio">
+                <div class="gallery-image">🛋️</div>
+                <div class="gallery-overlay">
+                    <h3>Waiting Area</h3>
+                    <p>Comfortable lounge</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="studio">
+                <div class="gallery-image">💺</div>
+                <div class="gallery-overlay">
+                    <h3>Treatment Room</h3>
+                    <p>Private and relaxing</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="studio">
+                <div class="gallery-image">✨</div>
+                <div class="gallery-overlay">
+                    <h3>Lighting Setup</h3>
+                    <p>Perfect conditions</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="studio">
+                <div class="gallery-image">🧴</div>
+                <div class="gallery-overlay">
+                    <h3>Premium Products</h3>
+                    <p>Quality materials</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="studio">
+                <div class="gallery-image">🪴</div>
+                <div class="gallery-overlay">
+                    <h3>Decor Details</h3>
+                    <p>Aesthetic ambiance</p>
+                </div>
+            </div>
+
+            <!-- Team Photos -->
+            <div class="gallery-item" data-category="team">
+                <div class="gallery-image">👩‍💼</div>
+                <div class="gallery-overlay">
+                    <h3>Master Artist</h3>
+                    <p>At work</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="team">
+                <div class="gallery-image">👥</div>
+                <div class="gallery-overlay">
+                    <h3>Our Team</h3>
+                    <p>Expert professionals</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="team">
+                <div class="gallery-image">🎓</div>
+                <div class="gallery-overlay">
+                    <h3>Training Session</h3>
+                    <p>Continuous learning</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Section -->
+        <div class="card" style="margin-top: 60px;">
+            <h2>Video Gallery</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 30px;">Watch our lash artists at work and see the transformation process.</p>
+
+            <div class="gallery-grid" style="margin-top: 30px;">
+                <div class="video-item">
+                    <video controls style="width: 100%; border-radius: 12px; background: #000;">
+                        <source src="videos/lash-application.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div style="padding: 15px 0;">
+                        <h3 style="color: #d81b60; margin-bottom: 10px;">Classic Lash Application</h3>
+                        <p style="color: #666;">Watch our meticulous application process</p>
+                    </div>
+                </div>
+
+                <div class="video-item">
+                    <video controls style="width: 100%; border-radius: 12px; background: #000;">
+                        <source src="videos/volume-technique.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div style="padding: 15px 0;">
+                        <h3 style="color: #d81b60; margin-bottom: 10px;">Volume Lash Technique</h3>
+                        <p style="color: #666;">See how we create stunning volume</p>
+                    </div>
+                </div>
+
+                <div class="video-item">
+                    <video controls style="width: 100%; border-radius: 12px; background: #000;">
+                        <source src="videos/studio-tour.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div style="padding: 15px 0;">
+                        <h3 style="color: #d81b60; margin-bottom: 10px;">Studio Virtual Tour</h3>
+                        <p style="color: #666;">Take a tour of our beautiful space</p>
+                    </div>
+                </div>
+
+                <div class="video-item">
+                    <video controls style="width: 100%; border-radius: 12px; background: #000;">
+                        <source src="videos/before-after.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div style="padding: 15px 0;">
+                        <h3 style="color: #d81b60; margin-bottom: 10px;">Transformation Time-lapse</h3>
+                        <p style="color: #666;">Amazing before and after results</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Studio Information -->
+        <div class="studio-section">
+            <h2>Our Studio Space</h2>
+            <p>Step into our modern, luxurious studio designed with your comfort and relaxation in mind. Every detail has been carefully curated to provide the perfect environment for your lash appointment.</p>
+
+            <div class="studio-features">
+                <div class="feature-box">
+                    <div class="icon">🧘‍♀️</div>
+                    <h3>Relaxing Atmosphere</h3>
+                    <p>Comfortable treatment beds, calming music, and aromatherapy create a spa-like experience.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="icon">✨</div>
+                    <h3>Perfect Lighting</h3>
+                    <p>Professional lighting ensures precision and accuracy for flawless lash application.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="icon">🧼</div>
+                    <h3>Pristine Cleanliness</h3>
+                    <p>We maintain the highest hygiene standards with sanitized tools and clean workspaces.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="icon">📍</div>
+                    <h3>Convenient Location</h3>
+                    <p>Easy to find, with ample parking and accessible by public transportation.</p>
+                </div>
+            </div>
+
+            <!-- Location Map Placeholder -->
+            <div class="location-map">
+                <div style="text-align: center;">
+                    <p style="font-size: 40px; margin-bottom: 10px;">📍</p>
+                    <p>123 Beauty Lane, Suite 200</p>
+                    <p style="font-size: 16px; margin-top: 10px;">Your City, ST 12345</p>
+                    <p style="font-size: 14px; margin-top: 20px; opacity: 0.9;">
+                        (Replace this with Google Maps embed or interactive map)
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-section">
+            <h2>Ready to Experience Our Studio?</h2>
+            <p>Book your appointment today and see why our clients love our beautiful, relaxing space.</p>
+            <a href="booking.html" class="btn btn-primary">Book Your Visit</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Lash Stylist</h3>
+                <p>Your premier destination for luxury lash extensions. We're dedicated to enhancing your natural beauty.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="index.html">Home</a></p>
+                <p><a href="about.html">About Us</a></p>
+                <p><a href="gallery.html">Gallery</a></p>
+                <p><a href="booking.html">Book Now</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>📍 123 Beauty Lane, Suite 200</p>
+                <p>📞 (555) 123-4567</p>
+                <p>✉️ info@lashstylist.com</p>
+                <div class="social-links">
+                    <a href="#">📷</a>
+                    <a href="#">📘</a>
+                    <a href="#">🐦</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Hours</h3>
+                <p>Monday - Friday: 9am - 7pm</p>
+                <p>Saturday: 10am - 6pm</p>
+                <p>Sunday: Closed</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 Lash Stylist. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        function filterGallery(category) {
+            const items = document.querySelectorAll('.gallery-item');
+            const buttons = document.querySelectorAll('.tab-btn');
+
+            // Update active button
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filter items
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
